@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Tickets | Borneo Cultures Museum (IMD318 academic project)</title>
+<meta name="description" content="Online ticket booking demonstration for Borneo Cultures Museum. Academic project: no real tickets are sold.">
+<meta name="theme-color" content="#243B32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23243B32'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='white' text-anchor='middle'%3EBCM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<header class="site-header" id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="nav-inner">
+<a class="brand" href="index.html" aria-label="Borneo Cultures Museum – home"><span class="brand-mark">BCM</span><span class="brand-name">Borneo Cultures<br>Museum</span></a>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="activities.html">Activities</a></li><li><a href="visit.html">Visit</a></li><li><a href="contact.html">Contact</a></li><li><a class="nav-book" href="booking.html" aria-current="page">Book Tickets</a></li></ul></nav>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Open menu</span><span class="bars" aria-hidden="true"></span></button>
+</div></header>
+<main id="main">
+<section class="page-hero short">
+<!-- INSERT MEDIA: page banner. Replace images/museum-interior.jpg with your own wide photograph (landscape, at least 1920x1080). -->
+<figure class="media r-fill " data-ph="Image: images/museum-interior.jpg"><img src="images/museum-interior.jpg" alt="Museum interior" width="1920" height="1080" decoding="async"></figure>
+<div class="hero-inner container"><h1>Book Tickets</h1><p class="lead">A six-step booking experience. Demonstration only.</p></div></section>
+<section class="section tight"><div class="container">
+<div class="demo-banner" role="note"><strong>Academic demonstration.</strong> No real tickets are reserved, no payment is taken and no card details are collected. Prices follow the official admission table and are estimates only. Official tickets: <a href="https://museum.sarawak.gov.my" target="_blank" rel="noopener noreferrer">museum.sarawak.gov.my</a>.</div>
+<div id="booking-wrap" class="booking-layout">
+<form id="booking-form" novalidate aria-label="Ticket booking demonstration">
+<ol class="progress" id="progress" aria-label="Booking progress"><li>Category</li><li>Date</li><li>Tickets</li><li>Contact</li><li>Review</li><li>Confirm</li></ol>
+
+<section class="step active" data-step="1"><h2>Select visitor category.</h2>
+<div class="choice-grid" role="radiogroup" aria-label="Visitor category">
+<label class="choice"><input type="radio" name="category" value="local"><span class="choice-body"><b>Local Sarawakian visitors</b><small>Adult, child, student and senior tickets at Sarawakian rates.</small></span></label>
+<label class="choice"><input type="radio" name="category" value="other"><span class="choice-body"><b>Other Malaysian and international visitors</b><small>Malaysians from other states and international tourists.</small></span></label>
+<label class="choice"><input type="radio" name="category" value="group"><span class="choice-body"><b>Group bookings</b><small>Schools, universities, institutions, tour operators, tourist groups and families.</small></span></label></div>
+<div class="sub-panel" id="sub-other" hidden><fieldset><legend>I am a</legend>
+<label class="chk"><input type="radio" name="nationality" value="malaysian"><span>Malaysian from another state</span></label>
+<label class="chk"><input type="radio" name="nationality" value="international"><span>International visitor</span></label></fieldset></div>
+<div class="sub-panel" id="sub-group" hidden>
+<div class="field"><label for="groupType">Group type <span class="req" aria-hidden="true">*</span></label><select id="groupType"><option value="">Select group type</option><option value="School group">School group</option><option value="University group">University group</option><option value="Educational institution">Educational institution</option><option value="Tour operator">Tour operator</option><option value="Organised tourist group">Organised tourist group</option><option value="Family group">Family group</option></select></div>
+<fieldset><legend>Pricing basis (residency of most visitors)</legend>
+<label class="chk"><input type="radio" name="groupBasis" value="sarawakian"><span>Sarawakian</span></label>
+<label class="chk"><input type="radio" name="groupBasis" value="malaysian"><span>Malaysian, other states</span></label>
+<label class="chk"><input type="radio" name="groupBasis" value="international"><span>International</span></label></fieldset>
+<p class="hint">Group discounts are not confirmed, so group tickets use standard prices in this demonstration.</p></div>
+<p class="error" id="err-1" role="alert"></p></section>
+
+<section class="step" data-step="2"><h2>Select visit date.</h2>
+<div class="field"><label for="visitDate">Visit date <span class="req" aria-hidden="true">*</span></label><input type="date" id="visitDate" aria-required="true"><p class="error" id="visitDate-err" role="alert"></p><p class="hint" id="date-info" aria-live="polite"></p></div>
+<p class="hint">Hours: Monday to Friday 9:00 am – 4:45 pm; Saturday, Sunday and public holidays 9:30 am – 4:30 pm.</p></section>
+
+<section class="step" data-step="3"><h2>Choose ticket quantities.</h2>
+<div class="qty-row" data-type="adult"><div><b>Adult – 18 to 60 years</b><small class="qty-price">Select category first</small></div>
+<div class="qty"><button type="button" data-act="dec" aria-label="Decrease adult tickets">−</button><output aria-live="polite" aria-label="adult tickets">0</output><button type="button" data-act="inc" aria-label="Increase adult tickets">+</button></div></div><div class="qty-row" data-type="child"><div><b>Child – 12 years and below</b><small class="qty-price">Select category first</small></div>
+<div class="qty"><button type="button" data-act="dec" aria-label="Decrease child tickets">−</button><output aria-live="polite" aria-label="child tickets">0</output><button type="button" data-act="inc" aria-label="Increase child tickets">+</button></div></div><div class="qty-row" data-type="student"><div><b>Student – 13 to 17 years, or with student ID</b><small class="qty-price">Select category first</small></div>
+<div class="qty"><button type="button" data-act="dec" aria-label="Decrease student tickets">−</button><output aria-live="polite" aria-label="student tickets">0</output><button type="button" data-act="inc" aria-label="Increase student tickets">+</button></div></div><div class="qty-row" data-type="senior"><div><b>Senior citizen – 61 years and above</b><small class="qty-price">Select category first</small></div>
+<div class="qty"><button type="button" data-act="dec" aria-label="Decrease senior tickets">−</button><output aria-live="polite" aria-label="senior tickets">0</output><button type="button" data-act="inc" aria-label="Increase senior tickets">+</button></div></div>
+<p class="hint" id="group-min" hidden>Group bookings need at least 10 visitors in this demonstration (editable in BCM_CONFIG.groupMinSize).</p>
+<p class="error" id="err-3" role="alert"></p></section>
+
+<section class="step" data-step="4"><h2>Enter contact information.</h2>
+<div class="form-grid">
+<div class="field full" id="groupNameField" hidden><label for="groupName">Group or institution name <span class="req" aria-hidden="true">*</span></label><input type="text" id="groupName" autocomplete="organization" data-rule="required" data-label="the group or institution name"><p class="error" id="groupName-err" role="alert"></p></div>
+<div class="field full"><label for="fullName">Contact person’s full name <span class="req" aria-hidden="true">*</span></label><input type="text" id="fullName" autocomplete="name" data-rule="required" data-label="your full name"><p class="error" id="fullName-err" role="alert"></p></div>
+<div class="field"><label for="email">Email address <span class="req" aria-hidden="true">*</span></label><input type="email" id="email" autocomplete="email" data-rule="required email" data-label="your email address"><p class="error" id="email-err" role="alert"></p></div>
+<div class="field"><label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label><input type="tel" id="phone" autocomplete="tel" data-rule="required phone" data-label="your phone number"><p class="error" id="phone-err" role="alert"></p></div>
+<div class="field full"><label for="requests">Additional requests (optional)</label><textarea id="requests"></textarea></div></div></section>
+
+<section class="step" data-step="5"><h2>Review booking summary.</h2><div id="review"></div></section>
+
+<section class="step" data-step="6"><h2>Confirm demonstration booking.</h2>
+<p>Confirming creates a demonstration reference number only. Nothing is sent, reserved or paid.</p>
+<div class="chk"><input type="checkbox" id="ack"><label for="ack" style="text-transform:none;letter-spacing:0;font-weight:500;font-size:1rem;margin:0">I understand this is an academic demonstration and no real tickets are reserved or paid for.</label></div>
+<p class="error" id="err-ack" role="alert"></p></section>
+
+<div class="step-nav"><button class="btn btn-ghost on-light-bg" type="button" id="prevBtn" hidden>Back</button>
+<button class="btn" type="button" id="nextBtn">Continue<span class="chev" aria-hidden="true"></span></button>
+<button class="btn" type="submit" id="confirmBtn" hidden>Confirm demonstration booking</button></div>
+</form>
+
+<aside class="summary" aria-label="Booking summary"><h3>Your booking</h3>
+<dl><dt>Category</dt><dd id="sum-category">Not selected</dd><dt>Pricing</dt><dd id="sum-basis">Not selected</dd><dt>Visit date</dt><dd id="sum-date">Not selected</dd></dl>
+<div class="sum-lines" id="sum-lines" aria-live="polite"></div>
+<div class="sum-total"><span>Estimated total</span><b id="sum-total">RM 0.00</b></div>
+<p class="tiny">Estimate only. Demonstration, not a real purchase.</p></aside></div>
+
+<div class="confirm" id="confirmation" hidden aria-live="polite"><span class="label">Demonstration confirmation</span>
+<h2>Booking confirmed (demo).</h2><p>Reference number</p><p class="ref" id="conf-ref"></p>
+<div class="table-wrap"><table><caption class="sr">Booking details</caption><tbody id="conf-body"></tbody></table></div>
+<p class="note" style="margin-top:1.5rem">This is not a real booking. No tickets were reserved, no payment was taken and no confirmation email was sent. To visit, buy tickets from the official museum channels.</p>
+<div class="btn-row"><button class="btn" type="button" id="printBtn">Print summary</button><button class="btn btn-ghost on-light-bg" type="button" id="newBooking">Start a new booking</button></div></div>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="container">
+<div class="foot-grid">
+<div><p class="foot-brand">Borneo Cultures<br>Museum</p><p>Jalan Tun Abang Haji Openg,<br>93400 Kuching, Sarawak, Malaysia</p>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Borneo+Cultures+Museum+Kuching" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p></div>
+<div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="activities.html">Activities</a></li><li><a href="visit.html">Visit</a></li><li><a href="booking.html">Book Tickets</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Contact</h4><p>Telephone: +6082-315 814 <span class="sr">(verify)</span></p><p>Email: to be verified from the official website</p>
+<p>Official website: <a href="https://museum.sarawak.gov.my" target="_blank" rel="noopener noreferrer">museum.sarawak.gov.my</a></p>
+<p>Social: <a href="https://www.facebook.com/borneoculturesmuseum" target="_blank" rel="noopener noreferrer">Facebook</a></p></div>
+</div>
+<div class="disclaimer"><p><strong>Academic disclaimer.</strong> This website was developed as an academic project for IMD318. It is an unofficial student-developed website and is not affiliated with or operated by Borneo Cultures Museum.</p><p>© 2026 IMD318 group project. Photographs, video and official facts belong to their respective owners.</p></div>
+</div></footer>
+<button class="to-top" type="button" aria-label="Back to top"></button>
+</body>
+</html>
